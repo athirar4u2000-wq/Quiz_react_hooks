@@ -1,13 +1,335 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ==========================================
+   GLOBAL RESETS & IMPROVEMENTS
+   ========================================== */
+* {
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-wrapper { 
+  width: 100%;
+  max-width: 700px; 
+  margin: 0 auto; 
+  padding: 20px; 
+}
+
+/* ==========================================
+   HEADER LAYER
+   ========================================== */
+.app-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  background: #1a202c; 
+  color: #fff; 
+  padding: 18px 24px; 
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.user-info span {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   MAIN CARD CONTAINER
+   ========================================== */
+.main-content { 
+  background: #ffffff; 
+  padding: 35px; 
+  border-radius: 0 0 12px 12px; 
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); 
+}
+
+/* ==========================================
+   INPUT & FORM STYLING
+   ========================================== */
+.login-container h2 {
+  margin-top: 0;
+  color: #1a202c;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.login-container form { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 18px; 
+}
+
+.login-container input { 
+  padding: 14px; 
+  font-size: 16px; 
+  border-radius: 8px; 
+  border: 2px solid #e2e8f0; 
+  background: #f7fafc;
+  outline: none;
+}
+
+.login-container input:focus {
+  border-color: #3182ce;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+}
+
+/* ==========================================
+   BUTTONS & NAVIGATION CONTROLS
+   ========================================== */
+button {
+  padding: 14px 24px; 
+  font-size: 16px; 
+  border-radius: 8px; 
+  border: none; 
+  cursor: pointer; 
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-container button, 
+.navigation-controls button:not(.submit-btn) { 
+  background: #3182ce; 
+  color: white; 
+}
+
+.login-container button:hover:not(:disabled), 
+.navigation-controls button:not(.submit-btn):hover:not(:disabled) { 
+  background: #2b6cb0; 
+  transform: translateY(-1px);
+}
+
+.navigation-controls button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled { 
+  background: #e2e8f0 !important; 
+  color: #a0aec0 !important;
+  cursor: not-allowed; 
+  transform: none !important;
+}
+
+/* ==========================================
+   QUIZ ACTIVE METRICS
+   ========================================== */
+.quiz-meta { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 20px; 
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 15px;
+}
+
+.quiz-meta h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #4a5568;
+}
+
+.timer { 
+  font-weight: 700; 
+  font-size: 15px; 
+  padding: 8px 14px; 
+  background: #ebf8ff; 
+  color: #2b6cb0;
+  border-radius: 6px; 
+  border: 1px solid #bee3f8;
+}
+
+.timer.urgent { 
+  background: #fff5f5; 
+  color: #c53030; 
+  border-color: #fed7d7;
+  animation: blink 1s cubic-bezier(0.4, 0, 0.2, 1) infinite; 
+}
+
+.progress { 
+  color: #718096; 
+  font-weight: 600; 
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px; 
+}
+
+.question-card h3 {
+  font-size: 20px;
+  line-height: 1.5;
+  color: #1a202c;
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+/* ==========================================
+   OPTIONS INTERACTION MATRIX
+   ========================================== */
+.options-list { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 14px; 
+}
+
+.option-btn { 
+  text-align: left; 
+  background: #f7fafc; 
+  border: 2px solid #edf2f7; 
+  padding: 16px; 
+  border-radius: 8px; 
+  color: #4a5568;
+}
+
+.option-btn:hover { 
+  background: #edf2f7; 
+  border-color: #cbd5e0;
+  color: #2d3748;
+}
+
+.option-btn.selected { 
+  background: #f0fff4; 
+  border-color: #38a169; 
+  color: #22543d; 
+  font-weight: 700; 
+  box-shadow: 0 4px 6px -1px rgba(56, 161, 105, 0.1);
+}
+
+.navigation-controls { 
+  display: flex; 
+  justify-content: space-between; 
+  margin-top: 35px; 
+  padding-top: 20px;
+  border-top: 1px solid #edf2f7;
+}
+
+.submit-btn { 
+  background: #38a169 !important; 
+  color: white;
+}
+
+.submit-btn:hover { 
+  background: #2f855a !important; 
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   RESULT & BREAKDOWN STATES
+   ========================================== */
+.result-container h2 {
+  margin-top: 0;
+  color: #1a202c;
+  text-align: center;
+}
+
+.result-container hr {
+  border: 0;
+  height: 1px;
+  background: #edf2f7;
+  margin: 20px 0;
+}
+
+.result-details {
+  background: #f7fafc;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.result-details p { 
+  font-size: 16px; 
+  margin: 12px 0; 
+  display: flex;
+  justify-content: space-between;
+  color: #4a5568;
+}
+
+.result-details p strong {
+  color: #2d3748;
+}
+
+.feedback-box { 
+  padding: 18px; 
+  border-radius: 8px; 
+  text-align: center; 
+  margin: 25px 0; 
+  font-size: 20px; 
+  font-weight: 700;
+}
+
+.excellent { 
+  background-color: #c6f6d5; 
+  color: #22543d; 
+  border: 1px solid #9ae6b4;
+}
+
+.good { 
+  background-color: #feebc8; 
+  color: #744210; 
+  border: 1px solid #fbd38d;
+}
+
+.improve { 
+  background-color: #fed7d7; 
+  color: #742a2a; 
+  border: 1px solid #feb2b2;
+}
+
+.restart-btn { 
+  width: 100%; 
+  margin-top: 15px; 
+  background: #805ad5; 
+  color: white;
+}
+
+.restart-btn:hover { 
+  background: #6b46c1; 
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   ANIMATIONS & RESPONSIVE
+   ========================================== */
+@keyframes blink { 
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; } 
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .main-content {
+    padding: 20px;
+  }
+  .navigation-controls {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  .navigation-controls button {
+    width: 100%;
+  }
 }
